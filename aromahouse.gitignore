@@ -1,0 +1,15 @@
+# Системные файлы
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Редакторы
+.vscode/
+*.code-workspace
+
+# Временные файлы
+*.log
+*.tmp
+
+# Node.js (если добавите позже)
+node_modules/

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог — AromaHouse</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <a href="index.html" class="logo">
+                    <span class="logo__icon">🌸</span>
+                    <span class="logo__text">AromaHouse</span>
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav__link">Главная</a>
+                    <a href="catalog.html" class="nav__link nav__link--active">Каталог</a>
+                    <a href="about.html" class="nav__link">О нас</a>
+                    <a href="contacts.html" class="nav__link">Контакты</a>
+                    <a href="account.html" class="nav__link">Кабинет</a>
+                </nav>
+                <div class="header__actions">
+                    <div id="authBlock"></div>
+                    
+                    <!-- КНОПКА ПЕРЕКЛЮЧЕНИЯ ТЕМЫ -->
+                    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                        🌙
+                    </button>
+                    
+                    <a href="cart.html" class="cart-btn">
+                        🛒 <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <button class="burger" id="burger">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Каталог парфюмерии</h1>
+        </div>
+    </section>
+
+    <section class="catalog">
+        <div class="container">
+            <div class="catalog__layout">
+                <!-- ФИЛЬТРЫ -->
+                <aside class="filters">
+                    <h3 class="filters__title">Фильтры</h3>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Категория</label>
+                        <select class="filter-select" id="filterCategory">
+                            <option value="all">Все</option>
+                            <option value="women">Для женщин</option>
+                            <option value="men">Для мужчин</option>
+                            <option value="unisex">Унисекс</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Бренд</label>
+                        <select class="filter-select" id="filterBrand">
+                            <option value="all">Все бренды</option>
+                            <option value="Chanel">Chanel</option>
+                            <option value="Dior">Dior</option>
+                            <option value="Gucci">Gucci</option>
+                            <option value="Versace">Versace</option>
+                            <option value="Armani">Armani</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Цена, ₽</label>
+                        <div class="price-range">
+                            <input type="number" id="priceMin" placeholder="От" min="0">
+                            <input type="number" id="priceMax" placeholder="До" min="0">
+                        </div>
+                    </div>
+
+                    <button class="btn btn--primary btn--full" id="applyFilters">Применить</button>
+                    <button class="btn btn--outline btn--full" id="resetFilters">Сбросить</button>
+                </aside>
+
+                <!-- ТОВАРЫ -->
+                <div class="catalog__content">
+                    <div class="catalog__top">
+                        <p class="catalog__count" id="catalogCount">Найдено: 0 товаров</p>
+                        <select class="filter-select" id="sortBy">
+                            <option value="default">Сортировка</option>
+                            <option value="price-asc">Цена: по возрастанию</option>
+                            <option value="price-desc">Цена: по убыванию</option>
+                            <option value="name">По названию</option>
+                        </select>
+                    </div>
+                    <div class="products-grid" id="catalogProducts"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__bottom">
+                <p>© 2026 AromaHouse. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+    <!-- МОДАЛЬНОЕ ОКНО ВХОДА/РЕГИСТРАЦИИ -->
+    <div class="modal" id="authModal">
+        <div class="modal__overlay" onclick="closeAuthModal()"></div>
+        <div class="modal__content">
+            <button class="modal__close" onclick="closeAuthModal()">✕</button>
+            
+            <!-- ВХОД -->
+            <div class="auth-form" id="loginForm">
+                <h2 class="auth-form__title">Вход в аккаунт</h2>
+                <p class="auth-form__subtitle">Войдите, чтобы отслеживать заказы</p>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль</label>
+                        <input type="password" id="loginPassword" required minlength="6">
+                    </div>
+                    <div class="auth-form__error" id="loginError"></div>
+                    <button type="submit" class="btn btn--primary btn--full">Войти</button>
+                </form>
+                <p class="auth-form__switch">
+                    Нет аккаунта? <a href="#" onclick="showRegisterForm(event)">Зарегистрироваться</a>
+                </p>
+            </div>
+
+            <!-- РЕГИСТРАЦИЯ -->
+            <div class="auth-form auth-form--hidden" id="registerForm">
+                <h2 class="auth-form__title">Регистрация</h2>
+                <p class="auth-form__subtitle">Создайте аккаунт за минуту</p>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Имя</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Фамилия</label>
+                        <input type="text" id="registerSurname" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" id="registerPhone" placeholder="+7 (___) ___-__-__">
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль</label>
+                        <input type="password" id="registerPassword" required minlength="6">
+                    </div>
+                    <div class="auth-form__error" id="registerError"></div>
+                    <button type="submit" class="btn btn--primary btn--full">Создать аккаунт</button>
+                </form>
+                <p class="auth-form__switch">
+                    Уже есть аккаунт? <a href="#" onclick="showLoginForm(event)">Войти</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- МОБИЛЬНАЯ НИЖНЯЯ НАВИГАЦИЯ -->
+    <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav__item">
+            <span class="mobile-nav__icon">🏠</span>
+            <span class="mobile-nav__label">Главная</span>
+        </a>
+        <a href="catalog.html" class="mobile-nav__item">
+            <span class="mobile-nav__icon">🛍️</span>
+            <span class="mobile-nav__label">Каталог</span>
+        </a>
+        <a href="cart.html" class="mobile-nav__item mobile-nav__item--cart">
+            <span class="mobile-nav__icon">🛒</span>
+            <span class="mobile-nav__label">Корзина</span>
+            <span class="mobile-nav__badge" id="mobileCartCount">0</span>
+        </a>
+        <a href="account.html" class="mobile-nav__item">
+            <span class="mobile-nav__icon">👤</span>
+            <span class="mobile-nav__label">Кабинет</span>
+        </a>
+    </nav>
+</body>
+</html>

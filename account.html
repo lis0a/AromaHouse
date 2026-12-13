@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — AromaHouse</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <a href="index.html" class="logo">
+                    <span class="logo__icon">🌸</span>
+                    <span class="logo__text">AromaHouse</span>
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav__link">Главная</a>
+                    <a href="catalog.html" class="nav__link">Каталог</a>
+                    <a href="about.html" class="nav__link">О нас</a>
+                    <a href="contacts.html" class="nav__link">Контакты</a>
+                    <a href="account.html" class="nav__link">Кабинет</a>
+                </nav>
+                <div class="header__actions">
+                    <div id="authBlock"></div>
+                    
+                    <!-- КНОПКА ПЕРЕКЛЮЧЕНИЯ ТЕМЫ -->
+                    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                        🌙
+                    </button>
+                    
+                    <a href="cart.html" class="cart-btn">
+                        🛒 <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <button class="burger" id="burger">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Личный кабинет</h1>
+        </div>
+    </section>
+
+    <section class="account">
+        <div class="container">
+            <div id="accountContent"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__bottom">
+                <p>© 2026 AromaHouse. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+        <!-- МОБИЛЬНАЯ НИЖНЯЯ НАВИГАЦИЯ -->
+    <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav__item">
+            <span class="mobile-nav__icon">🏠</span>
+            <span class="mobile-nav__label">Главная</span>
+        </a>
+        <a href="catalog.html" class="mobile-nav__item">
+            <span class="mobile-nav__icon">🛍️</span>
+            <span class="mobile-nav__label">Каталог</span>
+        </a>
+        <a href="cart.html" class="mobile-nav__item mobile-nav__item--cart">
+            <span class="mobile-nav__icon">🛒</span>
+            <span class="mobile-nav__label">Корзина</span>
+            <span class="mobile-nav__badge" id="mobileCartCount">0</span>
+        </a>
+        <a href="account.html" class="mobile-nav__item">
+            <span class="mobile-nav__icon">👤</span>
+            <span class="mobile-nav__label">Кабинет</span>
+        </a>
+    </nav>
+</body>
+</html>

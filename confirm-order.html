@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подтверждение заказа — AromaHouse</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <a href="index.html" class="logo">
+                    <span class="logo__icon">🌸</span>
+                    <span class="logo__text">AromaHouse</span>
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav__link">Главная</a>
+                    <a href="catalog.html" class="nav__link">Каталог</a>
+                    <a href="about.html" class="nav__link">О нас</a>
+                    <a href="contacts.html" class="nav__link">Контакты</a>
+                </nav>
+                <div class="header__actions">
+                    <div id="authBlock"></div>
+                    
+                    <!-- КНОПКА ПЕРЕКЛЮЧЕНИЯ ТЕМЫ -->
+                    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                        🌙
+                    </button>
+                    
+                    <a href="cart.html" class="cart-btn">
+                        🛒 <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <button class="burger" id="burger">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Подтверждение заказа</h1>
+            <p class="page-subtitle">Проверьте данные перед оформлением</p>
+        </div>
+    </section>
+
+    <section class="confirm-page">
+        <div class="container">
+            <div id="confirmContent"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__bottom">
+                <p>© 2026 AromaHouse. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ ЗАКАЗА -->
+    <div class="modal" id="confirmModal">
+        <div class="modal__overlay" onclick="closeConfirmModal()"></div>
+        <div class="modal__content modal__content--success">
+            <div class="modal-success">
+                <div class="modal-success__animation">
+                    <div class="modal-success__circle">
+                        <div class="modal-success__checkmark">✓</div>
+                    </div>
+                </div>
+                <h2 class="modal-success__title">Заказ подтверждён!</h2>
+                <p class="modal-success__subtitle">Спасибо за покупку в AromaHouse 🌸</p>
+                <p class="modal-success__text">
+                    Номер вашего заказа: <strong id="modalOrderNumber">—</strong>
+                </p>
+                <p class="modal-success__hint">
+                    Переход в каталог через <strong id="countdown">3</strong> сек...
+                </p>
+                <div class="modal-success__actions">
+                    <button type="button" class="btn btn--primary" onclick="closeConfirmModal()">
+                        Перейти в каталог сейчас
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <script src="js/main.js"></script>
+
+    <!-- МОБИЛЬНАЯ НИЖНЯЯ НАВИГАЦИЯ -->
+    <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav__item">
+            <span class="mobile-nav__icon">🏠</span>
+            <span class="mobile-nav__label">Главная</span>
+        </a>
+        <a href="catalog.html" class="mobile-nav__item">
+            <span class="mobile-nav__icon">🛍️</span>
+            <span class="mobile-nav__label">Каталог</span>
+        </a>
+        <a href="cart.html" class="mobile-nav__item mobile-nav__item--cart">
+            <span class="mobile-nav__icon">🛒</span>
+            <span class="mobile-nav__label">Корзина</span>
+            <span class="mobile-nav__badge" id="mobileCartCount">0</span>
+        </a>
+        <a href="account.html" class="mobile-nav__item">
+            <span class="mobile-nav__icon">👤</span>
+            <span class="mobile-nav__label">Кабинет</span>
+        </a>
+    </nav>
+
+</body>
+</html>

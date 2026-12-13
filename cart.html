@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина — AromaHouse</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <a href="index.html" class="logo">
+                    <span class="logo__icon">🌸</span>
+                    <span class="logo__text">AromaHouse</span>
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav__link">Главная</a>
+                    <a href="catalog.html" class="nav__link">Каталог</a>
+                    <a href="about.html" class="nav__link">О нас</a>
+                    <a href="contacts.html" class="nav__link">Контакты</a>
+                    <a href="account.html" class="nav__link">Кабинет</a>
+                </nav>
+                <div class="header__actions">
+                    <div id="authBlock"></div>
+                    
+                    <!-- КНОПКА ПЕРЕКЛЮЧЕНИЯ ТЕМЫ -->
+                    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                        🌙
+                    </button>
+                    
+                    <a href="cart.html" class="cart-btn">
+                        🛒 <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <button class="burger" id="burger">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="cart-page">
+        <div class="container">
+            <h1 class="page-title">Корзина</h1>
+            <div class="cart" id="cartPage"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__bottom">
+                <p>© 2026 AromaHouse. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+    <!-- МОДАЛЬНОЕ ОКНО ВХОДА/РЕГИСТРАЦИИ -->
+    <div class="modal" id="authModal">
+        <div class="modal__overlay" onclick="closeAuthModal()"></div>
+        <div class="modal__content">
+            <button class="modal__close" onclick="closeAuthModal()">✕</button>
+            
+            <!-- ВХОД -->
+            <div class="auth-form" id="loginForm">
+                <h2 class="auth-form__title">Вход в аккаунт</h2>
+                <p class="auth-form__subtitle">Войдите, чтобы отслеживать заказы</p>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль</label>
+                        <input type="password" id="loginPassword" required minlength="6">
+                    </div>
+                    <div class="auth-form__error" id="loginError"></div>
+                    <button type="submit" class="btn btn--primary btn--full">Войти</button>
+                </form>
+                <p class="auth-form__switch">
+                    Нет аккаунта? <a href="#" onclick="showRegisterForm(event)">Зарегистрироваться</a>
+                </p>
+            </div>
+
+            <!-- РЕГИСТРАЦИЯ -->
+            <div class="auth-form auth-form--hidden" id="registerForm">
+                <h2 class="auth-form__title">Регистрация</h2>
+                <p class="auth-form__subtitle">Создайте аккаунт за минуту</p>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Имя</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Фамилия</label>
+                        <input type="text" id="registerSurname" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" id="registerPhone" placeholder="+7 (___) ___-__-__">
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль</label>
+                        <input type="password" id="registerPassword" required minlength="6">
+                    </div>
+                    <div class="auth-form__error" id="registerError"></div>
+                    <button type="submit" class="btn btn--primary btn--full">Создать аккаунт</button>
+                </form>
+                <p class="auth-form__switch">
+                    Уже есть аккаунт? <a href="#" onclick="showLoginForm(event)">Войти</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- МОБИЛЬНАЯ НИЖНЯЯ НАВИГАЦИЯ -->
+    <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav__item">
+            <span class="mobile-nav__icon">🏠</span>
+            <span class="mobile-nav__label">Главная</span>
+        </a>
+        <a href="catalog.html" class="mobile-nav__item">
+            <span class="mobile-nav__icon">🛍️</span>
+            <span class="mobile-nav__label">Каталог</span>
+        </a>
+        <a href="cart.html" class="mobile-nav__item mobile-nav__item--cart">
+            <span class="mobile-nav__icon">🛒</span>
+            <span class="mobile-nav__label">Корзина</span>
+            <span class="mobile-nav__badge" id="mobileCartCount">0</span>
+        </a>
+        <a href="account.html" class="mobile-nav__item">
+            <span class="mobile-nav__icon">👤</span>
+            <span class="mobile-nav__label">Кабинет</span>
+        </a>
+    </nav>
+</body>
+</html>

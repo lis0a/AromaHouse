@@ -1673,6 +1673,9 @@ function applyTheme(theme) {
 
 // ===== ИНИЦИАЛИЗАЦИЯ =====
 document.addEventListener('DOMContentLoaded', () => {
+    console.log('🚀 AromaHouse запущен');
+    console.log('📍 URL:', window.location.pathname);
+
     initTheme();
     updateCartCount();
     updateMobileCartCount();
@@ -1683,17 +1686,30 @@ document.addEventListener('DOMContentLoaded', () => {
     initMobileFilters();
     initForms();
 
-    const page = window.location.pathname.split('/').pop() || 'index.html';
-    console.log('📄 Страница:', page);
-
-    if (page === 'index.html' || page === '') {
+    // Определяем страницу по НАЛИЧИЮ элементов, а не по имени файла
+    // Это работает на любом хостинге: Netlify, Vercel, GitHub Pages, локально
+    if (document.getElementById('popularProducts')) {
         renderProducts('popularProducts', products.slice(0, 8));
     }
-    if (page === 'catalog.html') initCatalog();
-    if (page === 'product.html') initProductPage();
-    if (page === 'cart.html') renderCart();
-    if (page === 'account.html') initAccount();
-    if (page === 'checkout.html') initCheckout();
-    if (page === 'confirm-order.html') initConfirmOrder();
-    if (page === 'order-success.html') initOrderSuccess();
+    if (document.getElementById('catalogProducts')) {
+        initCatalog();
+    }
+    if (document.getElementById('productPage')) {
+        initProductPage();
+    }
+    if (document.getElementById('cartPage')) {
+        renderCart();
+    }
+    if (document.getElementById('accountContent')) {
+        initAccount();
+    }
+    if (document.getElementById('checkoutContent')) {
+        initCheckout();
+    }
+    if (document.getElementById('confirmContent')) {
+        initConfirmOrder();
+    }
+    if (document.getElementById('successContent')) {
+        initOrderSuccess();
+    }
 });
